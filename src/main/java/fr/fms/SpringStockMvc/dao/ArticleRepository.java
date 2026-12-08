@@ -8,8 +8,12 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByNameContainingAndBrand(String name, String brand);
     void deleteById(Long id);
     List<Article> findByCategoryId(Long categoryId);
+    Page<Article> findByNameContains(String keyword, Pageable pageable);
 }
