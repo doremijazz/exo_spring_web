@@ -59,4 +59,8 @@ public class ArticleService {
         return articleRepository.findByNameContains(
             keyword, PageRequest.of(page, size));
     }
+
+    public void saveArticle(Article article) {
+        articleRepository.save(article);
+    }
 }
