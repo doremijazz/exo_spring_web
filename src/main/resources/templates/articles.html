@@ -2,10 +2,24 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>Nos articles</title>
+        <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+        <title>Mes articles</title>
     </head>
 
     <body>
-        Tout va bien jusqu'ici :)
-    </body>
+        <div class="container mt-4">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    Liste des articles
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Marque</th>
+                            <th>Prix</th>
+                        </tr>
+                        </thead>
 </html>
