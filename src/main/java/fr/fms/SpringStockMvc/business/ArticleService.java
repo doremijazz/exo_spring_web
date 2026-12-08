@@ -1,0 +1,46 @@
+package fr.fms.SpringStockMvc.business;
+
+import fr.fms.SpringStockMvc.dao.ArticleRepository;
+import fr.fms.SpringStockMvc.entities.Article;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class ArticleService {
+
+    private final ArticleRepository articleRepository;
+
+    public ArticleService(ArticleRepository articleRepository) {
+        this.articleRepository = articleRepository;
+    }
+
+    public boolean deleteIfExists(Long id) {
+        if (articleRepository.existsById(id)) {
+            articleRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
+    public Article update(Long id, String name, String brand, double price) {
+
+        Article article = articleRepository.findById(id).orElseThrow();
+
+        article.setDescription(name);
+        article.setPrice(price);
+
+        return articleRepository.save(article);
+    }
+
+    public Article updatePrice(Long id, double price) {
+        Article article = articleRepository.findById(id).orElseThrow();
+        article.setPrice(price);
+        return articleRepository.save(article);
+    }
+
+    public List<Article> getAllArticles() {
+        return articleRepository.findAll();
+    }
+}
