@@ -5,6 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
+import fr.fms.SpringStockMvc.entities.Article;
 
 @SpringBootApplication
 public class SpringStockMvcApplication implements CommandLineRunner {
