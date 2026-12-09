@@ -9,8 +9,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import jakarta.validation.Valid;
+
 import fr.fms.SpringStockMvc.business.ArticleService;
 import fr.fms.SpringStockMvc.entities.Article;
+import jakarta.validation.Valid;
+
 import org.springframework.data.domain.Page;
 
 @Controller
@@ -59,7 +64,13 @@ public class ArticleController {
     }
 
     @PostMapping("/save")
-    public String saveArticle(@ModelAttribute("article") Article article) {
+    public String saveArticle(
+            @ModelAttribute("article") @Valid Article article,
+            BindingResult bindingResult) {
+
+        if (bindingResult.hasErrors()) {
+            return "article";
+        }
 
         articleService.saveArticle(article);
 
