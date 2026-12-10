@@ -1,13 +1,11 @@
 package fr.fms.SpringStockMvc.business;
 
-import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.dao.CategoryRepository;
 import fr.fms.SpringStockMvc.entities.Category;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Sort;
 
 @Service
 public class CategoryService {
@@ -17,5 +15,12 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
+    public Category getCategoryById(Long categoryId) {
+        return categoryRepository.findById(categoryId).orElse(null);
+    }
    
 }
