@@ -13,7 +13,9 @@ import org.springframework.validation.BindingResult;
 import jakarta.validation.Valid;
 
 import fr.fms.SpringStockMvc.business.ArticleService;
+import fr.fms.SpringStockMvc.business.CategoryService;
 import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.entities.Category;
 import jakarta.validation.Valid;
 
 import org.springframework.data.domain.Page;
@@ -22,21 +24,34 @@ import org.springframework.data.domain.Page;
 public class ArticleController {
 
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
-    public ArticleController(ArticleService articleService) {
+    public ArticleController(ArticleService articleService, CategoryService categoryService) {
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping("/index")
     public String index(
             Model model,
-            @RequestParam(name = "page", defaultValue = "0") int page,
-            @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(name = "categoryId", required = false) Long categoryId) {
 
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        Page<Article> articles;
+
+        if (categoryId == null) {
+            articles = articleService.searchArticles(keyword, page, 5);
+        } else {
+            System.out.println("Category ID : " + categoryId);
+            articles = articleService.searchArticlesByCategory(
+                keyword, categoryId, page, 5);
+        }
 
         model.addAttribute("listArticle", articles);
+        model.addAttribute("listCategory", categoryService.getAllCategories());
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categoryId", categoryId);
 
         return "articles";
     }
