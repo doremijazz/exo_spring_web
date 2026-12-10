@@ -91,4 +91,18 @@ public class ArticleController {
 
         return "redirect:/index";
     }
+
+    @GetMapping("/edit")
+    public String editArticle(
+            @RequestParam(name = "id") Long id,
+            Model model) {
+
+        Article article = articleService.getArticleById(id);
+
+        model.addAttribute("article", article);
+        model.addAttribute("listCategory",
+                        categoryService.getAllCategories());
+
+        return "article";
+    }
 }
