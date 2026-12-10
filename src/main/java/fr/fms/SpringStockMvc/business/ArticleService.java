@@ -2,6 +2,7 @@ package fr.fms.SpringStockMvc.business;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.entities.Category;
 
 import java.util.List;
 
@@ -55,6 +56,10 @@ public class ArticleService {
         );
     }
 
+    public Page<Article> searchArticlesByCategory(String keyword, Long categoryId, int page, int size) {
+        return articleRepository.findByNameContainsAndCategory_Id(
+            keyword, categoryId, PageRequest.of(page, size));
+    }
     public Page<Article> searchArticles(String keyword, int page, int size) {
         return articleRepository.findByNameContains(
             keyword, PageRequest.of(page, size));
@@ -62,5 +67,9 @@ public class ArticleService {
 
     public void saveArticle(Article article) {
         articleRepository.save(article);
+    }
+
+    public Article getArticleById(Long id) {
+        return articleRepository.findById(id).orElseThrow();
     }
 }
