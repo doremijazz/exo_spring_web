@@ -3,7 +3,9 @@ package fr.fms.SpringStockMvc.business;
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Category;
+import jakarta.validation.Valid;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.data.domain.PageRequest;
@@ -71,5 +73,25 @@ public class ArticleService {
 
     public Article getArticleById(Long id) {
         return articleRepository.findById(id).orElseThrow();
+    }
+
+    private final List<Article> basketArticles = new ArrayList<>();
+
+    public void addArticleToBasket(Article article) {
+        basketArticles.add(article);
+    }
+
+    public List<Article> getBasketArticles() {
+        return basketArticles;
+    }
+
+    public void removeArticleFromBasket(Long id) {
+        basketArticles.removeIf(article -> article.getId().equals(id));
+    }
+
+    public double getBasketTotal() {
+        return basketArticles.stream()
+            .mapToDouble(Article::getPrice)
+            .sum();
     }
 }
