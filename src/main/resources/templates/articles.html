@@ -13,6 +13,30 @@
     <div class="container mt-4">
         <div class="card border-primary">
 
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    Catégories
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <a class="dropdown-item"
+                    th:href="@{/index}">
+                        Toutes les catégories
+                    </a>
+
+                    <a class="dropdown-item"
+                    th:each="category : ${listCategory}"
+                    th:text="${category.name}"
+                    th:href="@{/index(categoryId=${category.id})}">
+                    </a>
+
+                </div>
+            </div>
+
             <div class="card-header bg-primary text-white">
                 Liste des articles
             </div>
@@ -76,6 +100,11 @@
                                         Supprimer
                                     </button>
 
+                                    <button type="button"
+                                            class="btn btn-secondary"
+                                            th:onclick="'window.location.href=\'' + @{/edit(id=${article.id})} + '\';'">
+                                        Modifier
+                                    </button>
                                 </form>
                             </td>
 
