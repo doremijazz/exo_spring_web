@@ -83,28 +83,37 @@
                                 <form th:action="@{/delete}" method="post">
 
                                     <input type="hidden"
-                                           name="id"
-                                           th:value="${article.id}">
+                                        name="id"
+                                        th:value="${article.id}">
 
                                     <input type="hidden"
-                                           name="page"
-                                           th:value="${listArticle.number}">
+                                        name="page"
+                                        th:value="${listArticle.number}">
 
                                     <input type="hidden"
-                                           name="keyword"
-                                           th:value="${keyword}">
+                                        name="keyword"
+                                        th:value="${keyword}">
 
+                                    <!-- Supprimer -->
                                     <button type="submit"
                                             class="btn btn-danger"
                                             onclick="return confirm('Voulez-vous vraiment supprimer cet article ?')">
                                         Supprimer
                                     </button>
 
-                                    <button type="button"
-                                            class="btn btn-secondary"
-                                            th:onclick="'window.location.href=\'' + @{/edit(id=${article.id})} + '\';'">
+                                    <!-- Modifier -->
+                                    <a class="btn btn-secondary"
+                                    th:href="@{/edit(id=${article.id})}">
                                         Modifier
+                                    </a>
+
+                                    <!-- Ajouter au panier -->
+                                    <button type="submit"
+                                            class="btn btn-primary"
+                                            th:formaction="@{/add}">
+                                        Ajouter au panier
                                     </button>
+
                                 </form>
                             </td>
 
