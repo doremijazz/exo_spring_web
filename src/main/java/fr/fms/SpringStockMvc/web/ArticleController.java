@@ -19,6 +19,8 @@ import fr.fms.SpringStockMvc.entities.Category;
 import jakarta.validation.Valid;
 
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 public class ArticleController {
@@ -104,5 +106,25 @@ public class ArticleController {
                         categoryService.getAllCategories());
 
         return "article";
+    }
+    @PostMapping("/add")
+    public String addArticle(@RequestParam(name = "id") Long id) {
+
+        Article article = articleService.getArticleById(id);
+
+        articleService.addArticleToBasket(article);
+
+        return "redirect:/basket";
+    }
+
+    @GetMapping("/basket")
+    public String basket(Model model) {
+
+        List<Article> basketArticles = articleService.getBasketArticles();
+
+        model.addAttribute("basketArticles", basketArticles);
+        model.addAttribute("total", articleService.getBasketTotal());
+
+        return "basket";
     }
 }
